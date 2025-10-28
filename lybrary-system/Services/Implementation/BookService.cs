@@ -1,10 +1,7 @@
 ﻿using lybrary_system.Dto.Books;
 using lybrary_system.Mapping;
-using lybrary_system.Models;
 using lybrary_system.Repositories.Interfaces;
 using lybrary_system.Services.Interfaces;
-using lybrary_system.Validation;
-using System.Net;
 
 namespace lybrary_system.Services.Implementation
 {
@@ -42,6 +39,21 @@ namespace lybrary_system.Services.Implementation
             if (updated == null)
                 throw new ArgumentException($"Книги с id:{book.Id} не существует.");
             return BookMapper.ToDto(updated);
+        }
+
+        public async Task<IEnumerable<BookDto>> GetFilteredByYear(BookFilterType filter, int year)
+        {
+            return (await _bookRepository.GetBooksFilteredByYear(filter, year)).Select(BookMapper.ToDto).ToList();
+        }
+
+        public enum BookFilterType
+        {
+            eq,
+            ne,
+            gt,
+            ge,
+            lt,
+            le
         }
     }
 }

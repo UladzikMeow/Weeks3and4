@@ -1,6 +1,5 @@
-﻿using lybrary_system.Dto.Authors;
-using lybrary_system.Dto.Books;
-using lybrary_system.Models;
+﻿using lybrary_system.Dto.Books;
+using static lybrary_system.Services.Implementation.BookService;
 
 namespace lybrary_system.Services.Interfaces
 {
@@ -11,5 +10,6 @@ namespace lybrary_system.Services.Interfaces
         Task<BookDto> CreateAsync(CreateBookDto book);
         Task<bool> DeleteAsync(Guid id);
         Task<BookDto> UpdateAsync(UpdateBookDto book);
+        Task<IEnumerable<BookDto>> GetFilteredByYear(BookFilterType filter, int year);
     }
 }

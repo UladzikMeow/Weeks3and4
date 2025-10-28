@@ -1,5 +1,7 @@
 ﻿using lybrary_system.Models;
+using lybrary_system.Repositories.Implementation.EfImplementation;
 using lybrary_system.Repositories.Interfaces;
+using lybrary_system.Services.Implementation;
 
 namespace lybrary_system.Repositories.Implementation.ListImplementation
 {
@@ -41,6 +43,16 @@ namespace lybrary_system.Repositories.Implementation.ListImplementation
             existing.Name = author.Name;
             existing.DateOfBirth = author.DateOfBirth;
             return Task.FromResult(existing);
+        }
+
+        public Task<IEnumerable<Author>> GetAuthorsFilterdByNameAsync(AuthorService.AuthorFilterType filter, string serchTerm)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<IEnumerable<AuthorRepository.AuthorWithBookCountProjection>> GetAuthorsWithBookCount()
+        {
+            throw new NotImplementedException();
         }
     }
 }

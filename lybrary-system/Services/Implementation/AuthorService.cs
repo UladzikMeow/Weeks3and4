@@ -1,8 +1,8 @@
 ﻿using lybrary_system.Dto.Authors;
 using lybrary_system.Mapping;
-using lybrary_system.Models;
 using lybrary_system.Repositories.Interfaces;
 using lybrary_system.Services.Interfaces;
+using System.Runtime.Serialization;
 
 namespace lybrary_system.Services.Implementation
 {
@@ -40,6 +40,25 @@ namespace lybrary_system.Services.Implementation
             if (updated == null)
                 throw new ArgumentException($"Автора с id:{author.Id} не существует.");
             return AuthorMapper.ToDto(updated);
+        }
+
+        public async Task<IEnumerable<AuthorDto>> GetFilterdByNameAsync(AuthorFilterType filter, string serchTerm)
+        {
+            return (await _authorRepository.GetAuthorsFilterdByNameAsync(filter, serchTerm)).Select(AuthorMapper.ToDto).ToList();
+        }
+
+        public async Task<IEnumerable<AuthorWithBookCountDto>> GetAuthorsWithBookCountAsync()
+        {
+            return (await _authorRepository.GetAuthorsWithBookCount()).Select(AuthorMapper.ToDto).ToList();
+        }
+
+        public enum AuthorFilterType
+        {
+            [EnumMember(Value = "Contains")]
+            Contains,
+
+            [EnumMember(Value = "StartsWith")]
+            StartWith
         }
     }
 }

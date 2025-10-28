@@ -1,5 +1,5 @@
 ﻿using lybrary_system.Dto.Authors;
-using lybrary_system.Models;
+using static lybrary_system.Services.Implementation.AuthorService;
 
 namespace lybrary_system.Services.Interfaces
 {
@@ -10,5 +10,7 @@ namespace lybrary_system.Services.Interfaces
         Task<AuthorDto> CreateAsync(CreateAuthorDto author);
         Task<bool> DeleteAsync(Guid id);
         Task<AuthorDto> UpdateAsync(UpdateAuthorDto author);
+        Task<IEnumerable<AuthorDto>> GetFilterdByNameAsync(AuthorFilterType filter, string serchTerm);
+        Task<IEnumerable<AuthorWithBookCountDto>> GetAuthorsWithBookCountAsync();
     }
 }

@@ -1,5 +1,6 @@
 ﻿using lybrary_system.Models;
 using lybrary_system.Repositories.Interfaces;
+using lybrary_system.Services.Implementation;
 
 namespace lybrary_system.Repositories.Implementation.ListImplementation
 {
@@ -44,6 +45,11 @@ namespace lybrary_system.Repositories.Implementation.ListImplementation
             existing.AuthorId = book.AuthorId;
             existing.PublishedYear = book.PublishedYear;
             return Task.FromResult(existing);
+        }
+
+        public Task<IEnumerable<Book>> GetBooksFilteredByYear(BookService.BookFilterType filter, int year)
+        {
+            throw new NotImplementedException();
         }
     }
 }

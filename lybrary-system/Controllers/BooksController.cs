@@ -2,7 +2,8 @@
 using lybrary_system.Services.Interfaces;
 using lybrary_system.Validation;
 using Microsoft.AspNetCore.Mvc;
-using System.Threading.Tasks;
+using static lybrary_system.Services.Implementation.BookService;
+
 
 namespace lybrary_system.Controllers
 {
@@ -23,6 +24,12 @@ namespace lybrary_system.Controllers
         public async Task<IActionResult> GetBookById(Guid id)
         {
             return Ok(await _bookService.GetByIdAsync(id));
+        }
+
+        [HttpGet("filter")]
+        public async Task<IActionResult> GetBookFilteredByYear([FromQuery]BookFilterType filter, [FromQuery]int year)
+        {
+            return Ok(await _bookService.GetFilteredByYear(filter, year));
         }
 
         [HttpPost("")]
@@ -50,5 +57,7 @@ namespace lybrary_system.Controllers
             var updated = await _bookService.UpdateAsync(book);
             return Ok(updated);
         }
+
+
     }
 }

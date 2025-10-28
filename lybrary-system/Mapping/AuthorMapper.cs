@@ -1,5 +1,6 @@
 ﻿using lybrary_system.Dto.Authors;
 using lybrary_system.Models;
+using static lybrary_system.Repositories.Implementation.EfImplementation.AuthorRepository;
 
 namespace lybrary_system.Mapping
 {
@@ -26,6 +27,15 @@ namespace lybrary_system.Mapping
                 Id = author.Id,
                 Name = author.Name,
                 DateOfBirth = author.DateOfBirth,
+            };
+
+        public static AuthorWithBookCountDto ToDto(AuthorWithBookCountProjection projection) =>
+            new AuthorWithBookCountDto
+            {
+                Id = projection.Author.Id,
+                Name = projection.Author.Name,
+                DateOfBirth = projection.Author.DateOfBirth,
+                BookCount = projection.BookCount,
             };
     }
 }

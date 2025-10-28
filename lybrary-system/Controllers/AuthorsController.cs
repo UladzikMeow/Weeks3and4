@@ -2,6 +2,7 @@
 using lybrary_system.Services.Interfaces;
 using lybrary_system.Validation;
 using Microsoft.AspNetCore.Mvc;
+using static lybrary_system.Services.Implementation.AuthorService;
 
 namespace lybrary_system.Controllers
 {
@@ -22,6 +23,18 @@ namespace lybrary_system.Controllers
         public async Task<IActionResult> GetAuthorById(Guid id)
         {
             return Ok(await _authorService.GetByIdAsync(id));
+        }
+
+        [HttpGet("with-book-count")]
+        public async Task<IActionResult> GetAuthorWithBookCount()
+        {
+            return Ok(await _authorService.GetAuthorsWithBookCountAsync());
+        }
+
+        [HttpGet("filter")]
+        public async Task<IActionResult> GetFilteredAuthor([FromQuery]AuthorFilterType filter, [FromQuery]string serchTerm)
+        {
+            return Ok(await _authorService.GetFilterdByNameAsync(filter, serchTerm));
         }
 
         [HttpPost]
@@ -50,6 +63,5 @@ namespace lybrary_system.Controllers
             var updated = await _authorService.UpdateAsync(book);
             return Ok(updated);
         }
-
     }
 }
